@@ -29,10 +29,10 @@
       </section>
 
       <nav class="tabs" aria-label="التنقل">
-        <button class="tab active" data-tab="home">الرئيسية</button>
-        <button class="tab" data-tab="study">المذاكرة</button>
-        <button class="tab" data-tab="calendar">التقويم</button>
-        <button class="tab" data-tab="projects">المشاريع</button>
+        <button class="tab active" data-tab="home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H28V28H19v11H8Z"/><path d="M5 22 24 5l19 17"/><path d="M14 17v-5h6"/></svg><span>الرئيسية</span></button>
+        <button class="tab" data-tab="study"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 12q10-5 17 2 7-7 17-2v25q-10-4-17 3-7-7-17-3Z"/><path d="M24 14v25M12 18q5-2 9 1M29 19q4-3 9-1"/></svg><span>المذاكرة</span></button>
+        <button class="tab" data-tab="calendar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="30" rx="6"/><path d="M15 7v9M33 7v9M7 20h34M15 27h5m8 0h5M15 34h5"/><path d="m29 33 3 3 6-7"/></svg><span>التقويم</span></button>
+        <button class="tab" data-tab="projects"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16q0-4 5-4h9l4 5h11q5 0 5 5v15H7Z"/><path d="M7 21h34M17 28q7-8 14 0-7 10-14 0Z"/></svg><span>المشاريع</span></button>
       </nav>
 
       <section class="page active" id="page-home">
@@ -81,8 +81,25 @@
       </section>
 
       <section class="page" id="page-calendar">
-        <div class="section-heading"><div><span class="eyebrow">IMPORTANT DATES</span><h2>تقويم الاختبارات</h2></div></div>
-        <article class="card form-card">
+        <div class="section-heading"><div><span class="eyebrow">YOUR LITTLE MOMENTS</span><h2>تقويمي ومذكرتي</h2></div><span class="pill">♡ كل يوم حكاية</span></div>
+        <article class="card calendar-card">
+          <div class="month-head"><button class="month-arrow" id="prevMonth" aria-label="الشهر السابق">‹</button><div><strong id="monthLabel"></strong><small>اختاري يومًا لتكتبي ذكرياتك</small></div><button class="month-arrow" id="nextMonth" aria-label="الشهر التالي">›</button></div>
+          <div class="calendar-weekdays"><span>أحد</span><span>إثن</span><span>ثلا</span><span>أرب</span><span>خمي</span><span>جمع</span><span>سبت</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i class="dot-note"></i> يوميات</span><span><i class="dot-event"></i> موعد أو اختبار</span><span><i class="dot-task"></i> مهمة</span></div>
+        </article>
+        <article class="card diary-card">
+          <div class="diary-heading"><div><span class="eyebrow">A PAGE JUST FOR YOU</span><h3 id="selectedDateLabel">يومياتي</h3></div><span class="diary-flower">✿</span></div>
+          <form id="diaryForm" class="form-grid">
+            <input type="hidden" name="date" id="diaryDate">
+            <label class="full">عنوان صغير ليومك<input name="title" id="diaryTitle" placeholder="يوم هادئ ولطيف..."></label>
+            <label class="full">ملاحظاتي ويومياتي<textarea name="note" id="diaryNote" rows="5" placeholder="اكتبي ما حدث اليوم، أفكارك، مشاعرك، أو أي شيء تريدين تذكره..."></textarea></label>
+            <label class="full">شيء ممتنة له اليوم<input name="gratitude" id="diaryGratitude" placeholder="حتى الأشياء الصغيرة تستحق الامتنان ♡"></label>
+            <button class="primary full" type="submit">♡ حفظ صفحة اليوم</button>
+          </form>
+          <p class="diary-saved" id="diarySaved" aria-live="polite">تُحفظ مذكرتك على هذا الجهاز فقط.</p>
+        </article>
+        <article class="card form-card event-card">
           <h3>إضافة اختبار أو موعد</h3>
           <form id="examForm" class="form-grid">
             <label class="full">اسم الاختبار / الموعد<input name="title" required placeholder="اختبار منتصف الفصل"></label>
@@ -92,6 +109,7 @@
             <button class="primary full" type="submit">＋ إضافة إلى التقويم</button>
           </form>
         </article>
+        <div class="section-heading"><div><span class="eyebrow">COMING UP</span><h2>المواعيد القادمة</h2></div></div>
         <div id="examsList" class="stack"></div>
       </section>
 
@@ -113,6 +131,7 @@
 
     <footer>صُمم بحب، لإنجازاتك القادمة ♡ <span>Academic Era</span></footer>
   </div>
+  <div class="bottom-nav-spacer" aria-hidden="true"></div>
 
   <div class="modal-backdrop" id="settingsModal" hidden>
     <section class="modal card">

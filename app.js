@@ -3,12 +3,42 @@ const $$ = s => [...document.querySelectorAll(s)];
 const today = () => new Date().toISOString().slice(0,10);
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now()+Math.random().toString(16).slice(2));
 const phrases = ["أقوى طالبة!","يا بطلة!","شطووورة!","فخورة فيك مرة!","يا عسل يا منجزة!","مبدعة كالعادة!","Engineering Queen!","You did it, girl!","إنجاز يفتح النفس!","خطوة عظيمة يا قمر!","يا سلام على الهمة!","تستاهلين كل الفخر!","نجمة اليوم بلا منازع!","هذا هو الإبداع!","واو، كم أنتِ رائعة!","كل مرة تبهرين نفسك!","يا ملكة الإنجاز!","همة عالية وقلب قوي!","أبدعتِ وأتقنتِ!","أنتِ قدّها وأكثر!","إنجازك يلمع!","يا صاحبة العزيمة!","فصل جديد من النجاح!","كم أنتِ ملهمة!","رفعتِ سقف التحدي!","فخورة بهذه الخطوة!","تقدمك يستحق التصفيق!","أنتِ تصنعين الفرق!","استمري يا مبدعة!","يومك مليء بالنجاحات!"];
-let state = JSON.parse(localStorage.getItem('academicEra') || 'null') || {subjects:[],tasks:[],exams:[],projects:[],points:0,lastPhrase:-1,settings:{sound:'chime',volume:45,mute:false}};
+let state = JSON.parse(localStorage.getItem('academicEra') || 'null') || {subjects:[],tasks:[],exams:[],projects:[],diary:{},points:0,lastPhrase:-1,settings:{sound:'chime',volume:45,mute:false}};
+state.diary ||= {};
+let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedDate = today();
 function save(){localStorage.setItem('academicEra',JSON.stringify(state));render();}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dateLabel(d){if(!d)return '';return new Date(d+'T12:00:00').toLocaleDateString('ar',{day:'numeric',month:'short',year:'numeric'});}
 function subjectName(id){return state.subjects.find(x=>x.id===id)?.name||'';}
+
+function localISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function renderCalendar(){
+ const label=calendarMonth.toLocaleDateString('ar',{month:'long',year:'numeric'});
+ $('#monthLabel').textContent=label;
+ const first=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+ const start=new Date(first);start.setDate(1-first.getDay());
+ const count=Math.ceil((first.getDay()+new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,0).getDate())/7)*7;
+ const todayKey=today();let html='';
+ for(let i=0;i<count;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const key=localISO(d);
+  const diary=!!state.diary[key],task=state.tasks.some(t=>t.date===key),event=state.exams.some(x=>x.date===key)||state.projects.some(x=>x.due===key);
+  const dots=(diary?'<i></i>':'')+(task?'<i class="task"></i>':'')+(event?'<i class="event"></i>':'');
+  const cls=['calendar-day',d.getMonth()!==calendarMonth.getMonth()?'other-month':'',key===todayKey?'today':'',key===selectedDate?'selected':''].filter(Boolean).join(' ');
+  html+=`<button type="button" class="${cls}" data-calendar-date="${key}"><span class="day-number">${d.getDate()}</span><span class="day-dots">${dots}</span></button>`;
+ }
+ $('#calendarGrid').innerHTML=html;
+ loadDiary(selectedDate);
+}
+function loadDiary(date){
+ const entry=state.diary[date]||{};
+ $('#diaryDate').value=date;$('#diaryTitle').value=entry.title||'';$('#diaryNote').value=entry.note||'';$('#diaryGratitude').value=entry.gratitude||'';
+ $('#selectedDateLabel').textContent=new Date(date+'T12:00:00').toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#diarySaved').textContent=entry.updated?'آخر حفظ: '+new Date(entry.updated).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'}):'تُحفظ مذكرتك على هذا الجهاز فقط.';
+}
+
 function render(){
+ renderCalendar();
  $('#pointsPill').textContent=`✦ ${state.points} نقطة`;
  const weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekStart.setHours(0,0,0,0);
  const daily=state.tasks.filter(t=>t.date===today()), weekly=state.tasks.filter(t=>new Date(t.date+'T12:00:00')>=weekStart);
@@ -38,7 +68,12 @@ $('#subjectForm').addEventListener('submit',e=>{e.preventDefault();const f=new F
 $('#addTaskBtn').onclick=()=>{ $('#taskFormCard').hidden=false;$('#taskForm').reset();$('#taskForm').elements.id.value='';$('#taskForm').elements.date.value=today();$('#taskFormTitle').textContent='إضافة مهمة';};
 $('#cancelTask').onclick=()=>$('#taskFormCard').hidden=true;
 $('#taskForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),id=f.get('id');const obj={id:id||uid(),title:f.get('title').trim(),date:f.get('date'),subjectId:f.get('subjectId'),kind:f.get('kind'),done:false};if(id){const old=state.tasks.find(t=>t.id===id);obj.done=old?.done||false;state.tasks=state.tasks.map(t=>t.id===id?obj:t)}else state.tasks.push(obj);save();$('#taskFormCard').hidden=true;});
-$('#examForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);state.exams.push({id:uid(),title:f.get('title'),date:f.get('date'),time:f.get('time'),subject:f.get('subject')});save();e.target.reset();});
+$('#examForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);state.exams.push({id:uid(),title:f.get('title'),date:f.get('date'),time:f.get('time'),subject:f.get('subject')});save();e.target.reset();e.target.elements.date.value=selectedDate;});
+$('#diaryForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),date=f.get('date');const entry={title:f.get('title').trim(),note:f.get('note').trim(),gratitude:f.get('gratitude').trim(),updated:Date.now()};if(!entry.title&&!entry.note&&!entry.gratitude)delete state.diary[date];else state.diary[date]=entry;localStorage.setItem('academicEra',JSON.stringify(state));render();$('#diarySaved').textContent='♡ تم حفظ صفحة يومك بنجاح';});
+$('#prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()};
+$('#nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()};
+$('#calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(!b)return;selectedDate=b.dataset.calendarDate;calendarMonth=new Date(Number(selectedDate.slice(0,4)),Number(selectedDate.slice(5,7))-1,1);$('#examForm').elements.date.value=selectedDate;renderCalendar();});
+$('#examForm').elements.date.value=selectedDate;
 $('#projectForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);state.projects.push({id:uid(),title:f.get('title'),due:f.get('due'),status:f.get('status'),notes:f.get('notes')});save();e.target.reset();});
 document.addEventListener('change',e=>{const id=e.target.dataset.complete;if(id){const t=state.tasks.find(t=>t.id===id);if(t&&!t.done){t.done=true;state.points+=10;celebrate();}else if(t){t.done=false;state.points=Math.max(0,state.points-10)}save();}});
 document.addEventListener('click',e=>{
