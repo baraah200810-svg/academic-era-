@@ -34,12 +34,13 @@
         <button class="tab" data-tab="calendar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="30" rx="6"/><path d="M15 7v9M33 7v9M7 20h34M15 27h5m8 0h5M15 34h5"/><path d="m29 33 3 3 6-7"/></svg><span>التقويم</span></button>
         <button class="tab" data-tab="projects"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16q0-4 5-4h9l4 5h11q5 0 5 5v15H7Z"/><path d="M7 21h34M17 28q7-8 14 0-7 10-14 0Z"/></svg><span>المشاريع</span></button>
         <button class="tab" data-tab="dreams"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 28 17l12 4-12 5-4 13-5-13-12-5 12-4Z"/><path d="m38 5 2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/></svg><span>أحلامي</span></button>
+        <button class="tab" data-tab="studio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 29 9q3-4 7 0l4 4q4 4 0 8L19 42H8Z"/><path d="m25 14 10 10M8 34l11 8M13 28l8 8"/></svg><span>استوديوي</span></button>
       </nav>
 
       <section class="page active" id="page-home">
         <article class="mascot-card">
-          <div class="mascot-art"><img src="bunny-mascot.png" alt="أرنوبة Academic Era اللطيفة"></div>
-          <div class="mascot-copy"><span class="eyebrow">رفيقتك الصغيرة</span><strong id="mascotLine">صباح الورد! خذي يومكِ برفق، أنتِ تتقدمين بطريقتكِ. 🌷</strong><small id="streakLine">🔥 سلسلة الإنجاز: 0 أيام</small></div>
+          <button class="mascot-art mascot-companion" id="mascotCompanion" type="button" aria-label="تفاعلي مع الأرنب"><img src="bunny-mascot.png" alt="أرنوبة Academic Era اللطيفة"><span class="mascot-spark">✦</span></button>
+          <div class="mascot-copy"><span class="eyebrow">رفيقتك الصغيرة</span><strong id="mascotLine">صباح الورد! خذي يومكِ برفق، أنتِ تتقدمين بطريقتكِ. 🌷</strong><small class="mascot-hint">المسي الأرنب لتسمعي منها رسالة ♡</small><small id="streakLine">🔥 سلسلة الإنجاز: 0 أيام</small></div>
           <button class="chat-shortcut" id="chatShortcut" type="button" aria-label="اسألي ChatGPT">♡ اسأليني</button>
         </article>
         <div class="section-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>لوحة إنجازك</h2></div><span class="pill" id="pointsPill">✦ 0 نقطة</span></div>
@@ -144,12 +145,26 @@
           <div class="goal-lists"><div><h4>☀️ أهداف اليوم</h4><div id="dailyGoals" class="stack"></div></div><div><h4>🌷 أهداف الأسبوع</h4><div id="weeklyGoals" class="stack"></div></div></div>
         </article>
         <article class="card form-card"><h3>قائمة أمنياتي وأحلامي ✨</h3><form id="dreamForm" class="form-grid"><label class="full">ما الأمنية التي تريدين تحقيقها؟<input name="title" required placeholder="أتخرج بتفوق، أتعلم لغة جديدة... "></label><label class="full">لماذا تعني لكِ؟<textarea name="note" rows="2" placeholder="اكتبي لها رسالة صغيرة..."></textarea></label><button class="primary full" type="submit">♡ احفظي أمنيتي</button></form><div id="dreamList" class="stack"></div></article>
-        <article class="card art-card"><div class="section-heading"><div><span class="eyebrow">CREATIVE CORNER</span><h2>مساحتي الإبداعية</h2></div><span class="pill">اكتبي، ارسمي، احلمي</span></div><textarea id="canvasNote" rows="4" placeholder="مساحة حرة لأفكارك وملاحظاتك..." aria-label="ملاحظات حرة"></textarea>
-          <div class="draw-tools"><label>لون القلم <input id="drawColor" type="color" value="#9476b8"></label><label>حجم القلم <input id="drawSize" type="range" min="1" max="22" value="4"></label><button class="ghost" id="clearCanvas" type="button">مسح الرسم</button><label class="upload-art">＋ أضيفي صورة<input id="artImage" type="file" accept="image/*" hidden></label></div>
-          <canvas id="drawingCanvas" aria-label="مساحة الرسم"></canvas><div id="imagePreview" class="image-preview"></div>
-          <div class="form-actions"><button class="primary" id="saveArt" type="button">♡ احفظي مساحتي</button><button class="ghost" id="downloadArt" type="button">حفظ الرسم كصورة</button></div><div id="savedArt" class="saved-art stack"></div>
-        </article>
         <article class="card ask-card"><div class="ask-icon">💌</div><div><h3>تحتاجين مساعدة أو فكرة؟</h3><p>افتحي ChatGPT واسأليني عن مذاكرتك أو خططك أو أي شيء يشغل بالك.</p><button class="primary" id="askChatGPT" type="button">تحدثي مع ChatGPT ↗</button></div></article>
+      </section>
+
+      <section class="page studio-page" id="page-studio">
+        <div class="studio-hero"><div><span class="eyebrow">YOUR PRIVATE CREATIVE ROOM</span><h2>استوديوي الإبداعي</h2><p>دفتر مستقل لأفكارك ورسوماتك وصورك — مساحة واسعة تشبهكِ.</p></div><span class="studio-flower">✿</span></div>
+        <div class="studio-layout">
+          <aside class="studio-sidebar card"><div class="studio-side-title">♡ أدوات الاستوديو</div><button class="studio-tool active" data-studio-tool="draw">✎ الرسم الحر</button><button class="studio-tool" data-studio-tool="write">▤ الكتابة والأفكار</button><button class="studio-tool" data-studio-tool="image">▧ الصور والذكريات</button><div class="studio-side-note">كل صفحة تحفظينها تبقى في مكتبتك الخاصة على هذا الجهاز.</div></aside>
+          <div class="studio-main">
+            <article class="card studio-editor">
+              <div class="studio-editor-head"><div><span class="eyebrow">A FRESH CANVAS</span><h3>صفحتك الجديدة</h3></div><span class="pill">✿ مساحة حرة</span></div>
+              <label class="studio-title-label">عنوان الصفحة<input id="artTitle" type="text" placeholder="مثلاً: أفكار الربيع، مخطط أحلامي..."></label>
+              <div class="studio-toolbar"><label>لون القلم<input id="drawColor" type="color" value="#9476b8"></label><label>حجم القلم<input id="drawSize" type="range" min="1" max="28" value="4"></label><button class="ghost" id="undoCanvas" type="button">↶ تراجع</button><button class="ghost" id="clearCanvas" type="button">مسح الصفحة</button><label class="upload-art">＋ أضيفي صورة<input id="artImage" type="file" accept="image/*" hidden></label></div>
+              <canvas id="drawingCanvas" aria-label="ورقة الرسم الحرة"></canvas>
+              <div id="imagePreview" class="image-preview"></div>
+              <label class="studio-notes-label">ملاحظات الصفحة<textarea id="canvasNote" rows="4" placeholder="اكتبي أفكارك أو اشرحي رسمتك أو اتركي لنفسك رسالة..."></textarea></label>
+              <div class="studio-actions"><button class="primary" id="saveArt" type="button">♡ احفظي الصفحة في مكتبتي</button><button class="ghost" id="downloadArt" type="button">تنزيل كصورة</button><button class="ghost" id="newArt" type="button">＋ صفحة جديدة</button></div>
+            </article>
+            <section class="card studio-library"><div class="studio-editor-head"><div><span class="eyebrow">YOUR LITTLE ARCHIVE</span><h3>مكتبتي الإبداعية</h3></div><span class="pill" id="artCount">0 صفحات</span></div><div id="savedArt" class="saved-art studio-saved-grid"></div></section>
+          </div>
+        </div>
       </section>
     </main>
 
