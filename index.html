@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4effb">
+  <meta name="description" content="Academic Era — مساحتك اللطيفة لتنظيم المذاكرة والمهام الجامعية">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Academic Era</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="" class="brand-icon">
+        <div><strong>Academic Era</strong><small>little steps, lovely achievements</small></div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙️</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div><span class="eyebrow">مساحتك الدراسية اللطيفة</span><h1>أهلًا بكِ في <em>Academic Era</em> ♡</h1>
+        <p>كل إنجاز صغير يقرّبك من هدف كبير.</p></div>
+        <div class="welcome-bow">🎀</div>
+      </section>
+
+      <nav class="tabs" aria-label="التنقل">
+        <button class="tab active" data-tab="home">الرئيسية</button>
+        <button class="tab" data-tab="study">المذاكرة</button>
+        <button class="tab" data-tab="calendar">التقويم</button>
+        <button class="tab" data-tab="projects">المشاريع</button>
+      </nav>
+
+      <section class="page active" id="page-home">
+        <div class="section-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>لوحة إنجازك</h2></div><span class="pill" id="pointsPill">✦ 0 نقطة</span></div>
+        <div class="progress-grid">
+          <article class="card progress-card"><div class="card-top"><span>إنجاز اليوم</span><span>♡</span></div><div class="progress-number" id="dailyPercent">0%</div><div class="track"><span id="dailyBar"></span></div><small id="dailyCount">0 من 0 مهام</small></article>
+          <article class="card progress-card"><div class="card-top"><span>إنجاز الأسبوع</span><span>✧</span></div><div class="progress-number" id="weeklyPercent">0%</div><div class="track"><span id="weeklyBar"></span></div><small id="weeklyCount">0 من 0 مهام</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">TODAY'S LITTLE WINS</span><h2>مهام اليوم</h2></div><button class="text-btn" data-goto="study">عرض الكل ←</button></div>
+        <div id="todayTasks" class="stack empty-state">لا توجد مهام اليوم بعد. أضيفي أول مهمة وابدئي ✨</div>
+        <div class="quote-card"><span>💜</span><p id="dailyQuote">أنتِ قادرة على صنع يوم جميل بخطوة واحدة.</p><span>🎀</span></div>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="section-heading"><div><span class="eyebrow">STUDY SPACE</span><h2>المواد وخطة المذاكرة</h2></div></div>
+        <article class="card form-card">
+          <h3>إضافة مادة دراسية</h3>
+          <form id="subjectForm" class="form-grid">
+            <label>اسم المادة<input name="name" required placeholder="مثال: الرياضيات"></label>
+            <label>عدد الأبواب<input name="chapters" type="number" min="0" value="0"></label>
+            <label>عدد الصفحات<input name="pages" type="number" min="0" value="0"></label>
+            <label>تاريخ الاختبار<input name="examDate" type="date"></label>
+            <label class="full">الأيام المتاحة للمذاكرة<input name="days" type="number" min="1" value="7" required></label>
+            <button class="primary full" type="submit">＋ إضافة المادة وتوزيع الخطة</button>
+          </form>
+        </article>
+        <div id="subjectsList" class="stack"></div>
+        <div class="section-heading gap-top"><div><span class="eyebrow">DAILY PLAN</span><h2>جدول المذاكرة والمهام</h2></div><button class="small-action" id="addTaskBtn">＋ مهمة</button></div>
+        <article class="card form-card" id="taskFormCard" hidden>
+          <h3 id="taskFormTitle">إضافة مهمة</h3>
+          <form id="taskForm" class="form-grid">
+            <input type="hidden" name="id">
+            <label class="full">عنوان المهمة<input name="title" required placeholder="مراجعة المحاضرة الأولى"></label>
+            <label>التاريخ<input name="date" type="date" required></label>
+            <label>المادة<select name="subjectId" id="taskSubject"><option value="">بدون مادة</option></select></label>
+            <label class="full">النوع<select name="kind"><option value="study">مذاكرة</option><option value="general">مهمة عامة</option></select></label>
+            <div class="form-actions full"><button class="primary" type="submit">حفظ المهمة</button><button class="ghost" type="button" id="cancelTask">إلغاء</button></div>
+          </form>
+        </article>
+        <div id="tasksList" class="stack"></div>
+        <article class="card pomodoro">
+          <div><span class="eyebrow">FOCUS TIME</span><h2>مؤقت Pomodoro</h2><p>جلسة تركيز صغيرة، وراحة تستحقينها.</p></div>
+          <div class="timer" id="timerDisplay">25:00</div>
+          <div class="timer-controls"><button class="primary" id="timerStart">ابدئي</button><button class="ghost" id="timerReset">إعادة</button><button class="ghost" id="timerMode">راحة 5 د</button></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="section-heading"><div><span class="eyebrow">IMPORTANT DATES</span><h2>تقويم الاختبارات</h2></div></div>
+        <article class="card form-card">
+          <h3>إضافة اختبار أو موعد</h3>
+          <form id="examForm" class="form-grid">
+            <label class="full">اسم الاختبار / الموعد<input name="title" required placeholder="اختبار منتصف الفصل"></label>
+            <label>التاريخ<input name="date" type="date" required></label>
+            <label>الوقت<input name="time" type="time"></label>
+            <label class="full">المادة<input name="subject" placeholder="اختياري"></label>
+            <button class="primary full" type="submit">＋ إضافة إلى التقويم</button>
+          </form>
+        </article>
+        <div id="examsList" class="stack"></div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="section-heading"><div><span class="eyebrow">PROJECTS & DEADLINES</span><h2>المشاريع والتسليمات</h2></div></div>
+        <article class="card form-card">
+          <h3>إضافة مشروع</h3>
+          <form id="projectForm" class="form-grid">
+            <label class="full">اسم المشروع<input name="title" required placeholder="مشروع المادة"></label>
+            <label>موعد التسليم<input name="due" type="date" required></label>
+            <label>الحالة<select name="status"><option value="قيد العمل">قيد العمل</option><option value="لم يبدأ">لم يبدأ</option><option value="مكتمل">مكتمل</option></select></label>
+            <label class="full">ملاحظات<textarea name="notes" rows="2" placeholder="تفاصيل أو خطوات المشروع..."></textarea></label>
+            <button class="primary full" type="submit">＋ إضافة المشروع</button>
+          </form>
+        </article>
+        <div id="projectsList" class="stack"></div>
+      </section>
+    </main>
+
+    <footer>صُمم بحب، لإنجازاتك القادمة ♡ <span>Academic Era</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal card">
+      <button class="modal-close" id="closeSettings" aria-label="إغلاق">×</button>
+      <span class="eyebrow">YOUR EXPERIENCE</span><h2>إعدادات الاحتفال</h2>
+      <label>صوت الاحتفال<select id="soundType"><option value="chime">رنين لطيف</option><option value="sparkle">نجوم لامعة</option><option value="pop">بوب مرح</option></select></label>
+      <label>مستوى الصوت <span id="volumeValue">45%</span><input id="volume" type="range" min="0" max="100" value="45"></label>
+      <label class="switch-row"><span>كتم الصوت</span><input id="muteSound" type="checkbox"></label>
+      <button class="primary full" id="testSound">جرّبي الصوت</button>
+      <p class="hint">يُحفظ اختيارك تلقائيًا على هذا الجهاز.</p>
+    </section>
+  </div>
+  <div id="celebration" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
